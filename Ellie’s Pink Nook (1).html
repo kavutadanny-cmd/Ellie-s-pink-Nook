@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ellie’s Pink Nook</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff0f6;--card:#fff;--ink:#4a1d36;--soft:#8a4a6b;--pink:#ff5fa2;--pink2:#ffc2dc;--line:#ffd3e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1020;--card:#3a182c;--ink:#ffe6f1;--soft:#f3b3d1;--pink:#ff6fae;--pink2:#7a2d54;--line:#5a2644}}
+:root[data-theme="dark"]{--bg:#2a1020;--card:#3a182c;--ink:#ffe6f1;--soft:#f3b3d1;--pink:#ff6fae;--pink2:#7a2d54;--line:#5a2644}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Quicksand',system-ui,sans-serif;line-height:1.5}
+main{max-width:640px;margin:0 auto;padding:16px 16px 40px}
+h1,h2{font-family:'Pacifico','Brush Script MT',cursive;font-weight:400;margin:0}
+h3{margin:16px 0 0}
+.hero{text-align:center;padding:26px 12px;border-radius:28px;background:linear-gradient(135deg,var(--pink),#ff9ccb);color:#fff}
+.hero h1{font-size:2.3rem;text-shadow:0 2px 8px #0003}
+.hero p{margin:6px 0 0;font-family:'Dancing Script','Brush Script MT',cursive;font-size:1.5rem}
+nav{display:flex;gap:8px;overflow-x:auto;padding:14px 0}
+nav button{flex:none;border:2px solid var(--pink2);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 .95rem 'Quicksand',sans-serif;cursor:pointer}
+nav button.on{background:var(--pink);border-color:var(--pink);color:#fff}
+section{display:none;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:18px}
+section.on{display:block}
+h2{font-size:1.6rem;color:var(--pink);margin-bottom:6px}
+.btn{border:0;background:var(--pink);color:#fff;border-radius:16px;padding:11px 15px;font:700 1rem 'Quicksand',sans-serif;cursor:pointer}
+.btn.alt{background:var(--pink2);color:var(--ink)}
+input[type=text],input[type=tel],textarea,select{width:100%;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:10px;font:inherit}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.sticker{font-size:2.2rem;background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:10px 4px;cursor:pointer;color:var(--ink)}
+.sticker:active{transform:scale(.92)}
+.sticker small{display:block;font:700 .78rem 'Quicksand',sans-serif;margin-top:2px}
+.sticker.on{border-color:var(--pink);background:var(--pink2)}
+.item{background:var(--bg);border-radius:16px;padding:10px 12px;margin-top:8px;border:2px dashed var(--line)}
+.item a,.item button.lnk{color:var(--soft);font-size:.85rem;background:none;border:0;cursor:pointer;text-decoration:underline;padding:0 4px;font-family:inherit}
+img.pv{max-width:100%;border-radius:18px;margin-top:10px;border:4px solid var(--pink2)}
+.note{color:var(--soft);font-size:.9rem;margin:4px 0}
+.safe{background:var(--pink2);border-radius:14px;padding:10px 12px;margin-top:12px;font-size:.92rem}
+.pop{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);font-size:5rem;pointer-events:none;animation:pop 1.3s ease-out forwards;z-index:9}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-30%) scale(.4)}30%{opacity:1;transform:translate(-50%,-60%) scale(1.3)}100%{opacity:0;transform:translate(-50%,-140%) scale(1)}}
+footer{text-align:center;margin-top:22px;font-family:'Dancing Script','Brush Script MT',cursive;font-size:1.5rem;color:var(--pink)}
+</style>
+</head>
+<body>
+<main>
+<div class="hero"><h1>Ellie’s Pink Nook</h1><p>made with love, just for you 💖</p></div>
+<div class="row" style="justify-content:center"><button class="btn alt" id="callme">📞 WhatsApp call</button><button class="btn alt" id="textme">💬 WhatsApp me</button></div>
+<nav id="nav"></nav>
+
+<section id="photo">
+<h2>Send me a pic</h2>
+<p class="note">Snap or pick a photo, add a sweet note, and send it my way. 🌸</p>
+<input type="file" id="file" accept="image/*" hidden>
+<div class="row"><button class="btn" id="pick">Choose a photo 📷</button></div>
+<div id="pvwrap"></div>
+<textarea id="cap" rows="2" placeholder="Write something sweet…" style="margin-top:10px"></textarea>
+<div class="row"><button class="btn" id="sendphoto">Send with love 💌</button></div>
+<p class="note" id="photonote"></p>
+</section>
+
+<section id="books">
+<h2>Anna Hang Corner</h2>
+<p class="note">Her series, her quotes, her favorite things. Tap a book’s status to change it.</p>
+<h3>📖 The Anna Hang series</h3><div id="booklist"></div>
+<div class="row"><input type="text" id="booktitle" placeholder="Add a novel…" style="flex:1"><button class="btn" id="addbook">Add</button></div>
+<h3>💬 Quotes I loved</h3><div id="quotelist"></div>
+<select id="quotebook" style="margin-top:8px"></select>
+<textarea id="quote" rows="2" placeholder="Type a line you loved…" style="margin-top:8px"></textarea>
+<div class="row"><button class="btn" id="addquote">Save quote</button><button class="btn alt" id="sendquote">Send my fave to you 💕</button></div>
+<h3>✨ What I like about her books</h3><div id="likelist"></div>
+<div class="row"><input type="text" id="like" placeholder="e.g. the slow-burn love stories" style="flex:1"><button class="btn" id="addlike">Add</button></div>
+</section>
+
+<section id="comfort">
+<h2>I need comfort</h2>
+<p class="note">Pick what you feel. I’ll get it on WhatsApp and I’ll show up for you. 💗</p>
+<div class="grid" id="moods"></div>
+<p class="note" style="margin-top:14px">Or tap a sticker to feel a hug first:</p>
+<div class="grid" id="stickers"></div>
+</section>
+
+<section id="tell">
+<h2>Tell me privately</h2>
+<p class="note">If someone, including a boyfriend, is bothering you, scaring you, or being disrespectful, tell me here. You won’t be judged.</p>
+<div class="grid" id="tells"></div>
+<textarea id="tellmsg" rows="3" placeholder="What’s happening? (optional)" style="margin-top:10px"></textarea>
+<div class="row"><button class="btn" id="sendtell">Send to my friend 💌</button></div>
+<div class="safe">If you ever feel in danger, call your local emergency number right away, then call me.</div>
+</section>
+
+<section id="meet">
+<h2>Let’s meet up</h2>
+<p class="note">Pick a plan and a time and I’ll get it. 🎀</p>
+<div class="grid" id="plans"></div>
+<input type="text" id="when" placeholder="When? e.g. Saturday 4pm" style="margin-top:10px">
+<input type="text" id="where" placeholder="Where? (optional)" style="margin-top:8px">
+<div class="row"><button class="btn" id="sendmeet">Send the plan 📍</button></div>
+</section>
+
+<section id="tea">
+<h2>Spill the tea ☕</h2>
+<p class="note">Fun gossip only. Funny, light, and just between us. No meanness.</p>
+<div class="grid" id="heat"></div>
+<textarea id="gossip" rows="3" placeholder="Okay girl, tell me everything…" style="margin-top:10px"></textarea>
+<div class="row"><button class="btn" id="savetea">Save it 🫢</button><button class="btn alt" id="sendtea">Send to my friend</button></div>
+<div id="tealist"></div>
+</section>
+
+<section id="shots">
+<h2>Funny screenshots 😂</h2>
+<p class="note">Laugh-only zone. Just for the two of us, never to hurt anyone, never to be shared around, never for blackmail. FYI, it’s a secret between us.</p>
+<input type="file" id="shotfile" accept="image/*" multiple hidden>
+<div class="row"><button class="btn" id="shotpick">Add screenshots 📱</button></div>
+<div id="shotlist"></div>
+</section>
+
+<section id="help">
+<h2>I need something</h2>
+<p class="note">Tap what would help. No explaining needed.</p>
+<div class="grid" id="helps"></div>
+</section>
+
+<footer>for my lovely home girl, Ellie Maureen 🎀</footer>
+</main>
+
+<script>
+const PHONE="+255678161010";
+const $=id=>document.getElementById(id);
+const ls=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>{const d=document.createElement('div');d.textContent=s;return d.innerHTML};
+const WA=PHONE.replace(/\D/g,'');
+const sms=t=>{location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(t)};
+$('callme').onclick=()=>sms('📞 Hey, please call me on WhatsApp 💗');
+$('textme').onclick=()=>sms('Hey you 💕');
+
+// tabs
+const tabs=[['photo','📸 Photos'],['books','📚 Anna Hang'],['comfort','🤗 Comfort'],['tell','🛡️ Tell me'],['meet','📍 Meet up'],['tea','☕ Gossip'],['shots','😂 Screenshots'],['help','🍓 Help']];
+tabs.forEach(([id,l],i)=>{const b=document.createElement('button');b.textContent=l;b.dataset.t=id;b.onclick=()=>show(id);$('nav').appendChild(b)});
+function show(id){document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===id));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id))}
+show('photo');
+
+// grid of tappable options
+function grid(id,items,fn,single){const g=$(id);items.forEach(([e,t])=>{const b=document.createElement('button');b.className='sticker';b.innerHTML=e+(t?'<small>'+t+'</small>':'');b.onclick=()=>{if(single){g.querySelectorAll('.sticker').forEach(x=>x.classList.remove('on'));b.classList.add('on')}fn(e,t,b)};g.appendChild(b)})}
+function pop(e){const p=document.createElement('div');p.className='pop';p.textContent=e;document.body.appendChild(p);setTimeout(()=>p.remove(),1300)}
+
+// photos
+let photo=null;
+$('pick').onclick=()=>$('file').click();
+$('file').onchange=()=>{photo=$('file').files[0];if(!photo)return;$('pvwrap').innerHTML='';const im=document.createElement('img');im.className='pv';im.src=URL.createObjectURL(photo);$('pvwrap').appendChild(im)};
+async function shareFile(f,text,note){try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text});return true}}catch(e){}note.textContent='Opening WhatsApp. Attach the picture there! 💕';sms(text);return false}
+$('sendphoto').onclick=()=>{if(!photo){$('photonote').textContent='Pick a photo first 🌷';return}shareFile(photo,'📸 '+($('cap').value.trim()||'Thinking of you 💖'),$('photonote'))};
+
+// books, quotes, likes
+const L={books:ls('b2',[]),quotes:ls('q2',[]),likes:ls('l2',[])};
+const stat=['📌 To read','📖 Reading','💖 Finished'];
+function drawBooks(){
+$('booklist').innerHTML=L.books.map((b,i)=>`<div class="item">${esc(b.t)} <button class="lnk" data-s="${i}">${stat[b.s]}</button><button class="lnk" data-d="${i}">remove</button></div>`).join('')||'<p class="note">Add the first Anna Hang novel 🌸</p>';
+$('quotebook').innerHTML='<option value="">Which novel?</option>'+L.books.map(b=>`<option>${esc(b.t)}</option>`).join('');
+$('quotelist').innerHTML=L.quotes.map((q,i)=>`<div class="item">“${esc(q.q)}”<br><small>${esc(q.b||'')}</small><button class="lnk" data-q="${i}">remove</button></div>`).join('')||'<p class="note">No quotes yet 🌸</p>';
+$('likelist').innerHTML=L.likes.map((x,i)=>`<div class="item">💖 ${esc(x)}<button class="lnk" data-l="${i}">remove</button></div>`).join('')||'<p class="note">Nothing yet 🌸</p>';
+sv('b2',L.books);sv('q2',L.quotes);sv('l2',L.likes)}
+$('books').onclick=e=>{const d=e.target.dataset;if(d.s!==undefined){L.books[+d.s].s=(L.books[+d.s].s+1)%3}else if(d.d!==undefined)L.books.splice(+d.d,1);else if(d.q!==undefined)L.quotes.splice(+d.q,1);else if(d.l!==undefined)L.likes.splice(+d.l,1);else return;drawBooks()};
+$('addbook').onclick=()=>{const v=$('booktitle').value.trim();if(v){L.books.push({t:v,s:0});$('booktitle').value='';drawBooks()}};
+$('addquote').onclick=()=>{const v=$('quote').value.trim();if(v){L.quotes.push({q:v,b:$('quotebook').value});$('quote').value='';drawBooks()}};
+$('addlike').onclick=()=>{const v=$('like').value.trim();if(v){L.likes.push(v);$('like').value='';drawBooks()}};
+$('sendquote').onclick=()=>{const q=L.quotes[L.quotes.length-1];sms(q?'📚 A line I loved: “'+q.q+'” '+(q.b?'('+q.b+')':''):'📚 I want to tell you about my book!')};
+drawBooks();
+
+// comfort
+let msgs={};
+grid('moods',[['😔','Sad'],['😤','Stressed'],['🥺','Lonely'],['😴','Tired'],['😰','Anxious'],['🫂','Just a hug']],(e,t)=>sms(e+' I need comfort. I’m feeling '+t.toLowerCase()+' right now 💗 Can we talk?'));
+grid('stickers',['🤗','💖','🫶','🧸','🌸','🦋'].map(x=>[x,'']),(e)=>{pop(e);sms(e+' Sending you a big hug, and I need one back 💗')});
+
+// tell me
+let tellKind='';
+grid('tells',[['😣','He’s disturbing me'],['😟','I feel unsafe'],['😡','Disrespecting me'],['🗣️','I need to vent']],(e,t)=>{tellKind=t},true);
+$('sendtell').onclick=()=>{if(!tellKind){alert('Pick one first 💗');return}sms('🛡️ I need to tell you something ('+tellKind+'). '+$('tellmsg').value.trim())};
+
+// meet
+let plan='';
+grid('plans',[['☕','Coffee'],['🍕','Food'],['🎬','Movie'],['📸','Photo walk'],['🛍️','Shopping'],['🌅','Hang out']],(e,t)=>{plan=e+' '+t},true);
+$('sendmeet').onclick=()=>{if(!plan){alert('Pick a plan 🎀');return}sms('📍 Let’s meet! Plan: '+plan+'. When: '+($('when').value||'you pick')+($('where').value?'. Where: '+$('where').value:'')+' 💕')};
+
+// gossip
+let heat='☕ Warm';const T=ls('tea',[]);
+grid('heat',[['☕','Warm'],['🔥','Hot'],['😂','Funny']],(e,t)=>{heat=e+' '+t},true);
+function drawTea(){$('tealist').innerHTML=T.map((t,i)=>`<div class="item">${esc(t.h)}<br>${esc(t.m)}<button class="lnk" data-t="${i}">remove</button></div>`).join('');sv('tea',T)}
+$('tea').onclick=e=>{if(e.target.dataset.t!==undefined){T.splice(+e.target.dataset.t,1);drawTea()}};
+$('savetea').onclick=()=>{const v=$('gossip').value.trim();if(v){T.unshift({h:heat,m:v});$('gossip').value='';drawTea()}};
+$('sendtea').onclick=()=>{const v=$('gossip').value.trim()||(T[0]&&T[0].m);if(v)sms('☕ Tea time: '+v+' 🫢 (just for laughs)')};
+drawTea();
+
+// screenshots (kept in this page only, not uploaded)
+const files=[];
+$('shotpick').onclick=()=>$('shotfile').click();
+$('shotfile').onchange=()=>{[...$('shotfile').files].forEach(f=>files.push(f));drawShots()};
+function drawShots(){const w=$('shotlist');w.innerHTML='';files.forEach((f,i)=>{const d=document.createElement('div');d.className='item';const im=document.createElement('img');im.className='pv';im.style.marginTop='0';im.src=URL.createObjectURL(f);const n=document.createElement('p');n.className='note';const s=document.createElement('button');s.className='btn';s.textContent='Send for a laugh 😂';s.onclick=()=>shareFile(f,'😂 Look at this, just for laughs only!',n);const r=document.createElement('button');r.className='lnk';r.textContent='remove';r.onclick=()=>{files.splice(i,1);drawShots()};d.append(im,s,r,n);w.appendChild(d)})}
+
+// help
+grid('helps',[['🍕','Food'],['🍫','Snacks'],['🫂','Talk to me'],['🎬','Movie night'],['🚗','Need a ride'],['🌙','Sit with me']],(e,t)=>sms(e+' Hey, I could use some help: '+t.toLowerCase()+' 💗'));
+</script>
+</body>
+</html>
